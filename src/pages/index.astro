@@ -11,16 +11,19 @@ const posts = (await getCollection('blog'))
 <BaseLayout>
   <section class="hero">
     <h1>{SITE_TITLE}</h1>
-    <p class="tagline">One line about who you are and what you do.</p>
     <p class="bio">
-      A short paragraph or two: what you work on, where you are based, and what
-      this corner of the internet collects — your CV, your papers, and the
-      occasional blog post.
+      I am currently a research engineer at Stability Nexus working on blockchain cryptocurrency protocols.  
+    </p>
+    <p class="bio">
+      My interests span physics, computer science, mathematics, and engineering.
+    </p>
+    <p class="bio">
+      I currently live in Montreal, Quebec with my family.
     </p>
     <div class="actions">
       <a class="button" href={withBase('cv')}>View my CV</a>
       <a class="button" href={withBase('publications')}>Publications</a>
-      <a class="button ghost" href={withBase('blog')}>Read the blog</a>
+      <a class="button" href={withBase('blog')}>Read the blog</a>
     </div>
   </section>
 

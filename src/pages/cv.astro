@@ -5,37 +5,109 @@ import { withBase } from '../site';
 // TODO: replace the placeholder entries below with your real history.
 const experience = [
   {
-    period: '2023 — present',
-    role: 'Your current position',
-    place: 'Institution / Company',
-    detail: 'One line about what you do here.',
+    period: 'Oct 2023 - Present',
+    role: 'Research Engineer',
+    place: 'Stability Nexus',
+    detail: [
+      '- Implemented a Python library for numerically simulating the different blockchain cryptocurrency protocols developed by Stability Nexus.',      
+      '- Presented research finding for the first Stability Workshop at the LNMIIT in India.',
+      '- Co-authored the Dexy algorithmic stablecoin research paper, contributing by formally describing it mathematically based on the existing Dexy Gold ErgoScript smart-contracts implemented for the Ergo blockchain and proving stability theorems.',
+      '- Co-authored the Orb decentralized oracle protocol paper, contributing by proving theorems related to desirable oracle properties.',
+      '- Co-authored the Gluon algorithmic stablecoin research paper, contributing by proving stability theorems.',
+      '- Co-authored the hodlCoin staking protocol, contributing by proving a theorem on the theoretical maximum possible returns for a user.',
+      '- Awarded a 100K ADA grant from the Cardano Catalyst program to research the Gluon algorithmic stablecoin protocols.',
+      '- Audited the ErgoScript smart-contract for the Gluon Dollar and Gluon Gold protocols implemented for the Ergo blockchain.',
+      '- Audited and fixed a vulnerability in the ErgoScript smart-contract for the holdERG3 staking protocol implement for the Ergo blockchain after a $90K USD whitehat drain.'
+    ],
+  },    
+  {
+    period: 'Oct 2023 - Jan 2026',
+    role: 'Lead Blockchain Developer',
+    place: 'zenGate Global',
+    detail: [
+      '- Designed a real-world asset (RWA) protocol for tokenizing commodities on the Cardano blockchain.',
+      '- Contributed to the development of the Aiken smart-contracts for the RWA protocol.',
+      '- Contributed to the TypeScript library for interacting with the backend API.',      
+      '- Contributed to the development of the TypeScript API backend for building and submitting the RWA protocol transactions to the Cardano blockchain.',
+      '- Led the development of the B2B and B2C e-commerce backend for the tokenized commodities of the RWA protocal using the MedusaJS platform.',
+      '- Contributed to the development of a custom MedusaJS payment-provider module and a fulfillment-provider module meant for internal use only.',
+      '- Contributed to the review of the initial version of the PALM tokenomics model.',
+      '- Contributed to the audit of the Aiken smart-contracts implementing the PALM token distribution.',
+    ],
+  },  
+  {
+    period: 'May 2023 - Sep 2023',
+    role: 'Blockchain Developer',
+    place: 'zenGate Global',
+    detail: [
+      '- Designed a real-world asset (RWA) protocol for tokenizing commodities on the Ergo blockchain.',   
+      '- Contributed to the implementation of a TypeScript library, using the FleetSDK, for building and submitting the RWA protocol transactions to the Ergo blockchain.',
+      '- Implemented the ErgoScript smart-contracts for the RWA protocol.',          
+      '- Led the transition from the initial bespoke e-commerce solution to the open-source MedusaJS e-commerce platform to create a B2B e-commerce storefront and backend for the tokenized commodities of the RWA protocol.',
+      '- Designed the relational-database architecture of a bespoke B2B e-commerce platform backend for the tokenized commodities of the RWA protocol.',
+    ],
   },
   {
-    period: '2020 — 2023',
-    role: 'Previous position',
-    place: 'Another Institution',
-    detail: 'What you were responsible for.',
+    period: 'Jun 2023 - Aug 2023',
+    role: 'Blockchain Developer',
+    place: '16-Bit Hero',
+    detail: [
+      '- Implemented off-chain code using Scala to deploy the ErgoScript smart-contracts for the BlitzTCG token burn protocol on the Ergo blockchain.',      
+      '- Designed and implemented the ErgoScript smart-contracts for the BlitzTCG token burn protocol on the Ergo blockchain.', 
+    ],
+  },
+  {
+    period: 'May 2022 - Oct 2022',
+    role: 'Blockchain Developer',
+    place: 'ErgoPad.io',
+    detail: [
+      '- Created developer documentation and educational materials for the ErgoPad user community.',      
+      '- Developed an internal standard for writing ErgoScript smart-contracts to improve readability and testing, which became adopted in the Ergo development community.',
+      '- Audited ErgoScript smart-contracts for the ErgoPad token staking protocol implemented on the Ergo blockchain.', 
+    ],
+  },
+  {
+    period: 'May 2022 - Aug 2022',
+    role: 'Backend Developer',
+    place: 'EXLE (Ergo Lend)',
+    detail: ['- Designed the API for the single-lender loan feature of an interest-free P2P loan platform implemented on the Ergo blockchain.'],
+  },
+  {
+    period: 'May 2018 - Aug 2018',
+    role: 'Java Developer',
+    place: 'CGI',
+    detail: [
+      '- Developed a POC CRUD web application using Angular, Bootstrap, and Spring Boot frameworks, testing the REST API endpoints with Postman.',      
+      '- Contributed to a standalone Java application for training a machine learning from Weka.',
+      '- Modified the UI of an existing Java application that tracked internal platform usage statistics.',
+    ],
   },
 ];
 
 const education = [
   {
-    period: '2018 — 2023',
-    role: 'PhD, Your Field',
-    place: 'Your University',
-    detail: 'Thesis: something you are proud of.',
+    period: '2016 - 2023',
+    role: 'BSc, Physics and Computer Science',
+    place: 'McGill University',
+    detail: '',
   },
   {
-    period: '2014 — 2018',
-    role: 'BSc, Your Field',
-    place: 'Your University',
+    period: '2014 - 2016',
+    role: 'DEC, Honours Pure and Applied Science',
+    place: 'Marianopolis College',
+    detail: '',
+  },
+    {
+    period: '2009 - 2014',
+    role: 'DES',
+    place: 'Selwyn House School',
     detail: '',
   },
 ];
 
 const teaching = [
   {
-    period: '2022',
+    period: 'Jan 2022 - May 2022',
     role: 'Teaching assistant, Some Course',
     place: 'Your University',
     detail: '',
@@ -48,8 +120,8 @@ const skills = ['Skill one', 'Skill two', 'A tool you know well', 'Another tool'
 <BaseLayout title="CV">
   <div class="cv-head">
     <h1>CV</h1>
-    <!-- Drop your cv.pdf into the public/ folder and this button will work. -->
-    <a class="button" href={withBase('cv.pdf')}>Download PDF</a>
+    <!-- Drop your cv.pdf into the public/ folder and this button will work.
+    <a class="button" href={withBase('cv.pdf')}>Download PDF</a> -->
   </div>
   <p class="lede">A summary of my education, positions, and service.</p>
 
@@ -62,7 +134,11 @@ const skills = ['Skill one', 'Skill two', 'A tool you know well', 'Another tool'
           <div>
             <p class="role">{item.role}</p>
             <p class="place">{item.place}</p>
-            {item.detail && <p class="detail">{item.detail}</p>}
+            {item.detail && (
+              <p class="detail">
+                {item.detail.map((line) => <>{line}<br /></>)}
+              </p>
+            )}
           </div>
         </li>
       ))

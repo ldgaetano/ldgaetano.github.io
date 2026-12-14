@@ -3,22 +3,27 @@
 # Copy an entry, fill it in, save, push. That's it.
 # `links` is optional; each link is a { label, url } pair.
 
-- title: "Sample Paper Title: A Study of Something Interesting"
-  authors: ["Your Name", "A. Collaborator"]
-  venue: "Journal of Placeholder Studies"
+- title: "Dexy: A Simple Stablecoin Design Based on an Algorithmic Central Bank"
+  authors: ["Alexander Chepurnoy", "Amitabh Saxena", "Luca D’Angelo"]
   year: 2026
   links:
-    - { label: "DOI", url: "https://doi.org/10.0000/example-doi" }
-    - { label: "PDF", url: "https://example.com/paper.pdf" }
+    - { label: "PDF", url: "https://arxiv.org/abs/2610.03841" }
 
-- title: "Another Sample: Methods for Doing Nice Things"
-  authors: ["B. Coauthor", "Your Name", "C. Coauthor"]
-  venue: "Proceedings of the International Conference on Examples"
-  year: 2025
+- title: "Orb: Decentralized and Sustainable Oracles"
+  authors: ["Bruno Woltzenlogel Paleo", "Sarthak Dengre", "Luca D’Angelo", "Louis Quilling"]
+  year: 2026
   links:
-    - { label: "DOI", url: "https://doi.org/10.0000/another-doi" }
+    - { label: "PDF", url: "https://cdn.jsdelivr.net/gh/StabilityNexus/Papers/papers/Orb/v2.pdf" }
 
-- title: "Early Work on Very Small Questions"
-  authors: ["Your Name"]
-  venue: "Workshop on Placeholders (WOP)"
-  year: 2024
+- title: "Gluon W: A Cryptocurrency Stabilization Protocol"
+  authors: ["Bruno Woltzenlogel Paleo", "Luca D’Angelo", "Mohammad Shaheer", "Giselle Reis"]
+  #venue: "Journal of Financial Technology, Special issue on Stability"
+  year: 2026
+  links:
+    - { label: "PDF", url: "https://arxiv.org/abs/2612.09428" }
+
+- title: "hodlCoin: A Financial Game"
+  authors: ["Bruno Woltzenlogel Paleo", "Luca D'Angelo"]
+  year: 2023
+  links:
+    - { label: "PDF", url: "https://eprint.iacr.org/2023/1029"}

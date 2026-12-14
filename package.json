@@ -10,8 +10,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.0",
-    "astro": "^5.7.0"
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@rollup/plugin-yaml": "^5.0.1"

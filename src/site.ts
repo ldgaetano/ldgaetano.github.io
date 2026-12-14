@@ -2,13 +2,13 @@
  * Central place for your personal details — edit these once and they
  * propagate to the header, footer, home page, and RSS feed.
  */
-export const SITE_TITLE = "Luca D'Angelo";
+export const SITE_TITLE = "Luca Gaetano D'Angelo";
 
 export const SITE_DESCRIPTION =
   "Personal website of Luca D'Angelo: CV, publications, and a small blog.";
 
 export const GITHUB_URL = 'https://github.com/ldgaetano';
-export const EMAIL = 'you@example.com';
+export const EMAIL = 'ldgaetano@protonmail.com';
 
 /**
  * Prefix an internal path with the configured `base`.
