@@ -2,6 +2,7 @@
 title: "Hello, world"
 description: "A first post on the new site — and a map of where everything lives."
 pubDate: 2026-11-25
+draft: true
 ---
 
 Welcome! This site is built with [Astro](https://astro.build) and hosted for

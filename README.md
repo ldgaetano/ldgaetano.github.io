@@ -44,7 +44,25 @@ From then on, every push to `main` rebuilds and redeploys the site automatically
 
 ## Day-to-day
 
-- **New blog post** — add `src/content/blog/my-post.md` with a `title` and
-  `pubDate` at the top, then `git push`. The URL is just the file name.
+- **New blog post** — add `src/content/blog/my-post.md` with frontmatter like:
+
+  ```markdown
+  ---
+  title: "My post title"
+  description: "Optional summary shown in post listings."
+  pubDate: 2026-12-14
+  draft: false
+  image: "../../assets/my-thumbnail.jpg"
+  ---
+  ```
+
+  `title` and `pubDate` are required. `description` is optional. `draft: true`
+  hides the post from the home page, blog index, and RSS feed and prevents its
+  page from being generated (the default is `false`). `image` is optional; when
+  set, it is shown as a thumbnail on the home page's Recent posts list. Image
+  paths are relative to the Markdown file, so an image at
+  `src/assets/my-thumbnail.jpg` uses `../../assets/my-thumbnail.jpg`, or place
+  it beside the post and use `./my-thumbnail.jpg`. Astro optimizes the image
+  automatically. The post URL is just the file name. Then `git push`.
 - **New paper** — append an entry to `src/data/publications.yaml`.
 - **CV PDF** — drop `cv.pdf` into `public/`; the download button on the CV page picks it up.

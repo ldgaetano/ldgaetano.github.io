@@ -1,57 +1,103 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_TITLE, withBase } from '../site';
+import portrait from '../assets/generic_face_pic.jpg';
 
-const posts = (await getCollection('blog'))
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 ---
 
 <BaseLayout>
   <section class="hero">
-    <h1>{SITE_TITLE}</h1>
-    <p class="bio">
-      I am currently a research engineer at Stability Nexus working on blockchain cryptocurrency protocols.  
-    </p>
-    <p class="bio">
-      My interests span physics, computer science, mathematics, and engineering.
-    </p>
-    <p class="bio">
-      I currently live in Montreal, Quebec with my family.
-    </p>
-    <div class="actions">
-      <a class="button" href={withBase('cv')}>View my CV</a>
-      <a class="button" href={withBase('publications')}>Publications</a>
-      <a class="button" href={withBase('blog')}>Read the blog</a>
+    <Image
+      class="portrait"
+      src={portrait}
+      alt="Portrait of Luca Gaetano D'Angelo"
+      width={400}
+      height={533}
+    />
+    <div class="intro">
+      <h1>{SITE_TITLE}</h1>
+      <p class="bio">
+        I am currently a research engineer at Stability Nexus working on blockchain cryptocurrency protocols.
+      </p>
+      <p class="bio">
+        My interests span physics, computer science, mathematics, and engineering.
+      </p>
+      <p class="bio">
+        I currently live in Montreal, Quebec with my family.
+      </p>
+      <div class="actions">
+        <a class="button" href={withBase('cv')}>View my CV</a>
+        <a class="button" href={withBase('publications')}>Publications</a>
+        <a class="button" href={withBase('blog')}>Read the blog</a>
+      </div>
     </div>
   </section>
 
-  <section class="recent">
-    <h2>Recent posts</h2>
-    <ul class="post-list">
-      {
-        posts.map((post) => (
-          <li>
-            <a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a>
-            <time datetime={post.data.pubDate.toISOString()}>
-              {post.data.pubDate.toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              })}
-            </time>
-            {post.data.description && <p>{post.data.description}</p>}
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  {
+    posts.length > 0 ? (
+      <section class="recent">
+        <h2>Recent posts</h2>
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li class="post-item">
+              {post.data.image && (
+                <Image
+                  class="post-thumb"
+                  src={post.data.image}
+                  alt=""
+                  width={240}
+                  height={160}
+                />
+              )}
+              <div class="post-copy">
+                <a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {post.data.pubDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                  })}
+                </time>
+                {post.data.description && <p>{post.data.description}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : (
+      <section class="recent posts-empty">
+        <img
+          class="empty-illustration"
+          src={withBase('blog-placeholder.jpeg')}
+          alt=""
+          width="320"
+          height="160"
+        />
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>
   .hero {
     padding-top: 1rem;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .portrait {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--border);
   }
 
   .tagline {
@@ -71,5 +117,11 @@ const posts = (await getCollection('blog'))
     flex-wrap: wrap;
     gap: 0.6rem;
     margin: 1.5rem 0 0;
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

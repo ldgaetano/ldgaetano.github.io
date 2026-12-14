@@ -89,29 +89,101 @@ const education = [
     period: '2016 - 2023',
     role: 'BSc, Physics and Computer Science',
     place: 'McGill University',
-    detail: '',
+    detail: [
+      'Senior Thesis Project: Practical Relativisitc Zero-Knowledge Interactive Demo',
+      'McGill Rocket Team: Technical Director (2019)',
+      'McGill Rocket Team: Avionics Lead (2018-2019)',
+      'McGill Rocket Team: Avionics Member (2017-2018)',
+      'Activities and Societies: McGill Rocket Team, Homework Zone McGill'
+    ],
   },
   {
     period: '2014 - 2016',
     role: 'DEC, Honours Pure and Applied Science',
     place: 'Marianopolis College',
-    detail: '',
+    detail: [
+      '- Marianopolis Scholar: Achieved a cumulative average of over 90%.',
+      '- Honour Roll: Achieved a cumulative average of over 85%.',
+      "- Dean's List: Achieved an overall average of over 85% at the end of each semester (all four semesters).",
+      '- Honours Science Certificate: Recognition for completing all the requirements for the Honours Science program.',
+      "- Environmental Studies Certificate: Recognition for completing all the requirements for Environmental Studies.",
+      "- R.O.S.I. Recognition: Social and Community Involvement (2015).",
+      "- Engineering Club: Executive Director (2015-2016)",
+      "- The PaperCut: Managing Creative Director (2015-2016)",
+      "- The PaperCut: Graphic Designer (2014-2015)",
+      "Activities and Societies: First Aid Team, Biology Club, Chemistry Club, Engineering Club, The PaperCut, The Green Team, Science Fair."
+    ],
   },
     {
     period: '2009 - 2014',
     role: 'DES',
     place: 'Selwyn House School',
-    detail: '',
+    detail: [
+      '- High Honours: Achieved an overall average of over 90%.',
+      '- Distinction in Chemistry Award.',
+      '- Veritas Diploma: Award designed to recognize those who commit to the ideals of the school through academic excellence, citizenship, leadership, and their commitment to the French language and culture.',
+      '- The Cum Laude Society.',
+      '- The Duke of Edinburgh Award Silver (2014)',
+      '- The Duke of Edinburgh Award Bronze (2012)',
+      '- Yearbook Editor (2013-2014)',
+      'Activities and Societies: Yearbook, Big Brother Program.'
+    ],
   },
 ];
 
 const teaching = [
   {
     period: 'Jan 2022 - May 2022',
-    role: 'Teaching assistant, Some Course',
-    place: 'Your University',
-    detail: '',
+    role: 'Teaching Assistant',
+    place: 'DeCo: Decentralized Collaboration',
+    detail: [
+      '- Taught an Ergo blockchain development course for free to interested members of the Ergo blockchain user community.', 
+      '- The course was provided online in real-time through the Discord platform.'
+    ],
   },
+  {
+    period: 'Feb 2018 - Apr 2018',
+    role: 'Elementary School Tutor',
+    place: 'Homework Zone McGill',
+    detail: [
+      '- Tutored a Grade 2 student at P.E.T. Elementary School on a weekly basis.'
+    ],
+  },
+  {
+    period: 'Jun 2018 - Aug 2018',
+    role: 'Research Assistant Volunteer',
+    place: 'Montreal Neurological Institute and Hospital',
+    detail: [
+      '- Created technical documentation for internal use of the three most commontly used spike sorting programs integrated into the Brainstorm application: WaveClus, UltraMegaSort2000, and Kilosort.',
+      '- Tested the spike sorting programs implemented into the Brainstorm software and reported bugs found to the neuroscience Ph.D. candidate developing the application integration with MATLAB.'
+    ],
+  }, 
+  {
+    period: 'Dec 2017',
+    role: 'Graphic Designer',
+    place: 'Sierra Youth Coalition (Quebec)',
+    detail: [
+      '- Designed the new organization logo and won the $500 CAD logo contest prize.',
+      '- Hand-drew initial sketch and then traced it into Adobe Illustrator.'
+    ],
+  },
+  {
+    period: 'Nov 2016 - Jun 2017',
+    role: 'Wayfinding Volunteer',
+    place: "Montreal Children's Hospital",
+    detail: [
+      '- Directed people to the appropriate places or services within the hospital to find doctors or patients.',
+      '- Assisted with travelling needs and ensured that people could find the metro, a bus, or a call a taxi.'
+    ],
+  },
+  {
+    period: 'Oct 2015 - May 2016',
+    role: 'First-Aid Volunteer',
+    place: "Marianopolis First-Aid Team",
+    detail: [
+      '- Contributed 70 hours of first-aid service throughout the year at the CEGEP.'
+    ],
+  },        
 ];
 
 const skills = ['Skill one', 'Skill two', 'A tool you know well', 'Another tool'];
@@ -154,7 +226,11 @@ const skills = ['Skill one', 'Skill two', 'A tool you know well', 'Another tool'
           <div>
             <p class="role">{item.role}</p>
             <p class="place">{item.place}</p>
-            {item.detail && <p class="detail">{item.detail}</p>}
+            {item.detail && (
+              <p class="detail">
+                {item.detail.map((line) => <>{line}<br /></>)}
+              </p>
+            )}
           </div>
         </li>
       ))
@@ -170,6 +246,11 @@ const skills = ['Skill one', 'Skill two', 'A tool you know well', 'Another tool'
           <div>
             <p class="role">{item.role}</p>
             <p class="place">{item.place}</p>
+            {item.detail && (
+              <p class="detail">
+                {item.detail.map((line) => <>{line}<br /></>)}
+              </p>
+            )}            
           </div>
         </li>
       ))

@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import { SITE_DESCRIPTION, SITE_TITLE, withBase } from '../site';
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection('blog')).sort(
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
   );
 

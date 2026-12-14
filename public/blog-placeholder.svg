@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="New writing coming soon">
+  <style>
+    .paper { fill: #ffffff; stroke: #0f6e62; stroke-width: 6; }
+    .back { fill: #f4f7f6; stroke: #0f6e62; stroke-width: 6; opacity: 0.4; }
+    .line { stroke: #cfd8d6; stroke-width: 10; stroke-linecap: round; }
+    .heading { stroke: #0f6e62; stroke-width: 12; stroke-linecap: round; }
+    .pencil { fill: #f2b84b; stroke: #0f6e62; stroke-width: 6; stroke-linejoin: round; }
+    .pencil-tip { fill: #fcfcfa; stroke: #0f6e62; stroke-width: 6; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #1b1e22; stroke: #53b3a6; }
+      .back { fill: #22262b; stroke: #53b3a6; opacity: 0.5; }
+      .line { stroke: #3d4b49; }
+      .heading { stroke: #53b3a6; }
+      .pencil { fill: #c8953a; stroke: #53b3a6; }
+      .pencil-tip { fill: #141619; stroke: #53b3a6; }
+    }
+  </style>
+  <rect class="back" x="212" y="44" width="216" height="232" rx="16" transform="rotate(-5 320 160)" />
+  <rect class="paper" x="220" y="48" width="216" height="232" rx="16" />
+  <line class="heading" x1="252" y1="104" x2="388" y2="104" />
+  <line class="line" x1="252" y1="144" x2="404" y2="144" />
+  <line class="line" x1="252" y1="178" x2="368" y2="178" />
+  <line class="line" x1="252" y1="212" x2="392" y2="212" />
+  <g transform="rotate(35 450 214)">
+    <rect class="pencil" x="434" y="160" width="32" height="108" rx="4" />
+    <polygon class="pencil-tip" points="434,268 466,268 450,294" />
+  </g>
+</svg>

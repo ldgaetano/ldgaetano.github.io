@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { withBase } from '../../site';
 
-const posts = (await getCollection('blog')).sort(
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 ---
@@ -12,21 +13,44 @@ const posts = (await getCollection('blog')).sort(
   <h1>Blog</h1>
   <p class="lede">Notes and posts, newest first.</p>
 
-  <ul class="post-list">
-    {
-      posts.map((post) => (
-        <li>
-          <a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a>
-          <time datetime={post.data.pubDate.toISOString()}>
-            {post.data.pubDate.toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
-          </time>
-          {post.data.description && <p>{post.data.description}</p>}
-        </li>
-      ))
-    }
-  </ul>
+  {
+    posts.length > 0 ? (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-item">
+            {post.data.image && (
+              <Image
+                class="post-thumb"
+                src={post.data.image}
+                alt=""
+                width={240}
+                height={160}
+              />
+            )}
+            <div class="post-copy">
+              <a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </time>
+              {post.data.description && <p>{post.data.description}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <section class="posts-empty">
+        <img
+          class="empty-illustration"
+          src={withBase('blog-placeholder.jpeg')}
+          alt=""
+          width="320"
+          height="160"
+        />
+      </section>
+    )
+  }
 </BaseLayout>

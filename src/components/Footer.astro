@@ -1,5 +1,5 @@
 ---
-import { EMAIL, GITHUB_URL, SITE_TITLE, withBase } from '../site';
+import { EMAIL, GITHUB_URL, GOOGLE_SCHOLAR_URL, SITE_TITLE, withBase } from '../site';
 
 const year = new Date().getFullYear();
 ---
@@ -10,6 +10,7 @@ const year = new Date().getFullYear();
     <span class="links">
       <a href={withBase('rss.xml')}>RSS</a>
       <a href={GITHUB_URL}>GitHub</a>
+      <a href={GOOGLE_SCHOLAR_URL}>Google Scholar</a>
       <a href={`mailto:${EMAIL}`}>Email</a>
     </span>
   </div>

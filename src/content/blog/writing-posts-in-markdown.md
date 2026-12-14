@@ -2,6 +2,7 @@
 title: "Writing posts in Markdown"
 description: "A quick tour of the formatting you can use in a blog post."
 pubDate: 2026-11-18
+draft: true
 ---
 
 Every post starts with a small header — `title`, an optional `description`,

@@ -8,6 +8,8 @@ export const SITE_DESCRIPTION =
   "Personal website of Luca D'Angelo: CV, publications, and a small blog.";
 
 export const GITHUB_URL = 'https://github.com/ldgaetano';
+export const GOOGLE_SCHOLAR_URL =
+  'https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=yy1vG8kAAAAJ&sortby=pubdate';
 export const EMAIL = 'ldgaetano@protonmail.com';
 
 /**
