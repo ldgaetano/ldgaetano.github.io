@@ -185,8 +185,6 @@ const teaching = [
     ],
   },        
 ];
-
-const skills = ['Skill one', 'Skill two', 'A tool you know well', 'Another tool'];
 ---
 
 <BaseLayout title="CV">
@@ -256,11 +254,6 @@ const skills = ['Skill one', 'Skill two', 'A tool you know well', 'Another tool'
       ))
     }
   </ul>
-
-  <h2>Skills</h2>
-  <ul class="chips">
-    {skills.map((skill) => <li>{skill}</li>)}
-  </ul>
 </BaseLayout>
 
 <style>
@@ -304,22 +297,6 @@ const skills = ['Skill one', 'Skill two', 'A tool you know well', 'Another tool'
   .detail {
     margin: 0.2rem 0 0;
     font-size: 0.95rem;
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding: 0;
-    list-style: none;
-  }
-
-  .chips li {
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.2rem 0.75rem;
-    font-size: 0.85rem;
-    color: var(--muted);
   }
 
   @media (max-width: 480px) {
